@@ -1,0 +1,27 @@
+{
+ "shallow_15km": {
+  "n": 19,
+  "above_50": 19,
+  "median": 407.0
+ },
+ "deeper_15km": {
+  "n": 2,
+  "above_50": 1,
+  "median": 248.0
+ },
+ "shallow_40km": {
+  "n": 137,
+  "above_50": 128,
+  "median": 256.0
+ },
+ "deeper_40km": {
+  "n": 35,
+  "above_50": 20,
+  "median": 57.6
+ },
+ "deep_40km": {
+  "n": 13,
+  "above_50": 0,
+  "median": 2.0
+ }
+}

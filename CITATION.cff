@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it, and credit the SASMIT project for the drill logs."
+title: "ClayShield: does clay protect Matlab's safer wells from arsenic?"
+version: 1.0.0
+date-released: 2026-12-27
+authors:
+  - family-names: Ray
+    given-names: Swapnil
+repository-code: "https://github.com/Swapnil11801/clayshield"
+license: MIT

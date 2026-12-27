@@ -1,0 +1,157 @@
+hole,top_m,base_m,description,is_sand
+1,0.0,1.524,Light brown sticky clay,0
+1,1.524,6.096,Dark grey silty clay,0
+1,6.096,7.62,Dark grey clay,0
+1,7.62,15.24,Dark grey silty clay,0
+1,15.24,19.812,Grey fine sand,1
+1,19.812,22.86,Grey very fine sand,1
+1,22.86,25.908,Grey fine sand,1
+1,25.908,30.48,Grey very fine sand,1
+1,30.48,32.004,Grey fine sand,1
+1,32.004,33.528,Grey fine to medium sand,1
+1,33.528,36.576,Grey fine sand,1
+1,36.576,42.672,Dark grey clay,0
+1,42.672,45.72,Dark grey sticky clay,0
+1,45.72,47.244,Grey fine sand,1
+1,47.244,48.768,Grey fine to medium sand,1
+1,48.768,50.292,Greenish grey clay with presence of gravel,0
+1,50.292,53.34,Dark grey clay,0
+1,53.34,54.864,Light brown fine to medium sand,1
+1,54.864,59.436,Light brown medium sand,1
+1,59.436,60.96,Brownish grey medium to coarse sand,1
+1,60.96,62.484,Grey coarse sand,1
+1,62.484,73.152,Dark grey clay,0
+1,73.152,74.676,Grey fine sand,1
+1,74.676,76.2,Dark grey clay,0
+1,76.2,79.248,Grey very fine sand,1
+1,79.248,80.772,Grey fine sand,1
+1,80.772,85.344,Grey fine to medium sand,1
+1,85.344,86.868,Grey medium sand,1
+1,86.868,91.44,Grey fine sand,1
+2,0.0,4.572,Dark grey clay,0
+2,4.572,6.096,Dark grey silty clay,0
+2,6.096,7.62,Dark grey silt,0
+2,7.62,10.668,Dark grey clay,0
+2,10.668,13.716,Dark grey silty clay,0
+2,13.716,15.24,Dark grey clay,0
+2,15.24,18.288,Dark grey silty clay,0
+2,18.288,19.812,Dark grey silt,0
+2,19.812,22.86,Dark grey clay,0
+2,22.86,24.384,Dark grey silty clay,0
+2,24.384,27.432,Dark grey very fine sand,1
+2,27.432,30.48,Dark grey clay,0
+2,30.48,32.004,Dark grey fine sand,1
+2,32.004,33.528,Dark grey silt,0
+2,33.528,36.576,Grey fine to medium sand,1
+2,36.576,38.1,Grey fine sand,1
+2,38.1,44.196,Grey fine to medium sand,1
+2,44.196,47.244,Grey fine sand,1
+2,47.244,50.292,Dark grey clay,0
+2,50.292,51.816,Grey fine sand,1
+2,51.816,53.34,Dark grey clay,0
+2,53.34,54.864,Grey fine sand,1
+2,54.864,56.388,Grey medium sand,1
+2,56.388,57.912,Greenish grey fine sand,1
+2,57.912,59.436,Dark grey clay,0
+2,59.436,60.96,Grey fine sand,1
+2,60.96,62.484,Grey fine to medium sand,1
+2,62.484,64.008,Greyish brown fine sand,1
+2,64.008,65.532,Greyish brown medium to coarse sand,1
+2,65.532,67.056,Greenish grey clay,0
+2,67.056,70.104,Grey fine sand,1
+2,70.104,71.628,Greyish brown fine to medium sand,1
+2,71.628,74.676,Greyish brown medium sand,1
+2,74.676,76.2,Grey fine sand,1
+2,76.2,77.724,Yellowish brown medium sand,1
+2,77.724,79.248,Greyish brown fine to medium sand,1
+2,79.248,82.296,Greyish brown fine sand,1
+2,82.296,83.82,Greenish grey fine to medium sand,1
+2,83.82,86.868,Greyish brown fine sand,1
+2,86.868,88.392,Grey fine to medium sand,1
+2,88.392,91.44,Grey fine sand,1
+3,0.0,7.62,Dark grey clay,0
+3,7.62,9.144,Dark grey silty clay,0
+3,9.144,12.192,Dark grey fine sand,1
+3,12.192,13.716,Dark grey very fine sand,1
+3,13.716,16.764,Dark grey clay,0
+3,16.764,18.288,Grey fine sand,1
+3,18.288,19.812,Grey fine to medium sand,1
+3,19.812,22.86,Grey fine sand,1
+3,22.86,27.432,Dark grey clay,0
+3,27.432,28.956,Grey fine to medium sand,1
+3,28.956,30.48,Dark grey silty clay,0
+3,30.48,32.004,Grey medium sand,1
+3,32.004,39.624,Dark grey clay,0
+3,39.624,42.672,Yellowish brown silty clay,0
+3,42.672,44.196,Yellowish brown fine to medium sand,1
+3,44.196,47.244,Grayish brown clay,0
+3,47.244,48.768,Yellowish brown silty clay,0
+3,48.768,50.292,Dark grey clay,0
+3,50.292,51.816,Dark grey clay with gravel,0
+3,51.816,53.34,Dark grey clay,0
+3,53.34,57.912,Dark grey silty clay,0
+3,57.912,59.436,Dark grey clay,0
+3,59.436,64.008,Yellowish brown fine sand,1
+3,64.008,65.532,Grayish brown clay,0
+3,65.532,71.628,Yellowish brown fine to medium sand,1
+3,71.628,76.2,Yellowish brown fine sand,1
+3,76.2,77.724,Grey fine sand,1
+3,77.724,80.772,Dark grey clay,0
+3,80.772,82.296,Grey fine sand,1
+3,82.296,83.82,Grayish brown fine sand,1
+3,83.82,85.344,Grayish brown medium sand,1
+3,85.344,88.392,Grayish brown fine to medium sand,1
+3,88.392,89.916,Grayish brown fine sand,1
+3,89.916,91.44,Greenish grey clay,0
+4,0.0,6.096,Dark grey clay,0
+4,6.096,9.144,Dark grey silty clay,0
+4,9.144,10.668,Dark grey clay,0
+4,10.668,15.24,Grey fine sand,1
+4,15.24,18.288,Dark grey very fine sand,1
+4,18.288,21.336,Grey fine to medium sand,1
+4,21.336,22.86,Grey fine sand,1
+4,22.86,24.384,Dark grey fine sand,1
+4,24.384,25.908,Grey fine to medium sand,1
+4,25.908,28.956,Dark grey clay with wood fragments,0
+4,28.956,36.576,Dark grey clay,0
+4,36.576,38.1,Dark grey silty clay,0
+4,38.1,39.624,Reddish brown medium sand,1
+4,39.624,45.72,Grayish brown clay,0
+4,45.72,48.768,Yellowish brown fine to medium sand,1
+4,48.768,51.816,Grayish brown clay,0
+4,51.816,54.864,Yellowish brown fine sand,1
+4,54.864,59.436,Grayish brown clay,0
+4,59.436,60.96,Grayish brown fine sand,1
+4,60.96,62.484,Yellowish brown fine to medium sand,1
+4,62.484,64.008,Yellowish brown medium to coarse sand,1
+4,64.008,65.532,Grayish brown medium to coarse sand,1
+4,65.532,68.58,Dark grey silty clay,0
+4,68.58,80.772,Dark grey clay,0
+4,80.772,82.296,Dark grey clay with gravel,0
+4,82.296,86.868,Dark grey silty clay,0
+4,86.868,88.392,Dark grey very fine sand,1
+4,88.392,91.44,Dark grey sandy clay,0
+5,0.0,1.524,Browinish grey clay,0
+5,1.524,7.62,Grey silty clay,0
+5,7.62,9.144,Grey fine sand,1
+5,9.144,12.192,Dark grey clay,0
+5,12.192,13.716,Dark grey fine sand,1
+5,13.716,19.812,Dark grey silty clay,0
+5,19.812,28.956,Grey fine to medium sand,1
+5,28.956,33.528,Dark grey clay,0
+5,33.528,35.052,Grey medium sand,1
+5,35.052,39.624,Dark grey clay,0
+5,39.624,47.244,Grey medium sand,1
+5,47.244,62.484,Grey fine sand,1
+5,62.484,64.008,Grey fine sand with wood fragment,1
+5,64.008,65.532,Grey very fine sand,1
+5,65.532,67.056,Dark grey clay,0
+5,67.056,68.58,Grayish brown fine to medium sand,1
+5,68.58,71.628,Grayish brown medium to coarse sand,1
+5,71.628,73.152,Grayish brown fine to medium sand,1
+5,73.152,82.296,Grey medium sand,1
+5,82.296,83.82,Grey fine to medium sand,1
+5,83.82,85.344,Dark grey clay,0
+5,85.344,86.868,Grey medium sand,1
+5,86.868,88.392,Dark grey clay with gravel,0
+5,88.392,91.44,Grey fine to medium sand,1

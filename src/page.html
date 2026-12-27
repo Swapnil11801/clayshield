@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClayShield: does clay protect Matlab's safer wells from arsenic?</title>
+<meta name="description" content="Simulated undergrounds and groundwater flow from five drill holes in Matlab, Bangladesh, to test whether clay keeps shallow arsenic away from brown-sand wells.">
+<style>
+:root{--bg:#f5f2ea;--surface:#fffdf9;--ink:#20262a;--ink2:#566066;--line:#dcd6c9;--est:#007d96;--obs:#c4622d;--sand:#e2b457;--clay:#7b848a;--soft:#e8e3d7;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#131617;--surface:#1b1f20;--ink:#e9e6df;--ink2:#a9b0b2;--line:#343a3c;--est:#1ba0bb;--obs:#d9733a;--sand:#c99a3f;--clay:#5d666b;--soft:#272c2e;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 72px}
+h1,h2,h3{font-family:Charter,"Iowan Old Style",Georgia,serif;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,46px);letter-spacing:-.015em}
+h2{font-size:27px;margin:56px 0 12px}
+h3{font-size:19px;margin:28px 0 6px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--est)}
+.by,.note,figcaption{color:var(--ink2);font-size:14.5px;line-height:1.5}
+.by{margin:14px 0 28px}
+.lead{font-size:20px;line-height:1.5}
+.finds{display:grid;gap:0;margin:28px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.finds li{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.finds b{font:600 27px/1.1 Charter,Georgia,serif;font-variant-numeric:tabular-nums}
+.finds p{margin:0}
+figure{margin:22px 0 26px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+figcaption{margin-top:10px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink2);font:12.5px system-ui,sans-serif}
+svg .t{fill:var(--ink);font-weight:600}
+.grid{stroke:var(--line);stroke-width:1}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.ctl select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:44px;max-width:100%}
+.ctl button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;min-width:44px;min-height:44px;cursor:pointer}
+.ctl button:hover,.ctl select:hover{border-color:var(--est)}
+:focus-visible{outline:2px solid var(--est);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.two>*{min-width:0}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin:0 0 12px}
+.key i{display:inline-block;width:14px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.key i.dot{width:10px;height:10px;border-radius:50%}.key i.ln{height:3px;vertical-align:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink2)}
+details{margin-top:12px;font-size:15px}summary{cursor:pointer;color:var(--est);min-height:32px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.35;padding:6px 9px;border-radius:5px;opacity:0;max-width:240px;z-index:9}
+.refs{padding-left:20px;font-size:15px}.refs li{margin-bottom:8px}
+.site{cursor:pointer}
+.big{display:flex;flex-wrap:wrap;gap:4px 28px;margin:12px 0 0;font-size:15px}.big b{font:600 22px/1.2 Charter,Georgia,serif}
+.ctl label{font-weight:600}.ctl .go{padding:0 16px}
+@media(max-width:640px){.two{grid-template-columns:1fr}.finds li{grid-template-columns:1fr;gap:4px}main{padding-top:28px}figure{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Does clay protect Matlab’s safer wells from arsenic?</h1>
+<p class="by">Swapnil Ray · December 2026 · <a href="https://github.com/Swapnil11801/clayshield">Code and data</a></p>
+<p class="lead">In Matlab, Bangladesh, shallow grey sand often holds water high in arsenic. Deeper brown sand usually holds safer water, and there is clay in between. I used five drill holes to ask whether that clay really keeps the two apart, and what happens as people pump more.</p>
+<ul class="finds" id="finds"></ul>
+
+<h2>See what could lie between the drill holes</h2>
+<p>A drill hole shows one narrow column. Everything beside it is unknown, so I simulated thousands of undergrounds that fit the drill holes. Tap the button to see another one that is just as possible.</p>
+<figure>
+  <div class="ctl"><label for="hole">Drill hole</label><select id="hole"></select><button id="another" class="go">Show another</button></div>
+  <div class="key"><span><i style="background:var(--sand)"></i>Sand</span><span><i style="background:var(--clay)"></i>Clay or silt</span><span><i class="dot" style="background:var(--est)"></i>Well screen</span></div>
+  <svg id="slice" role="img" aria-label="Slice through one simulated underground"></svg>
+  <div class="big" id="sliceout"></div>
+  <figcaption>A slice 4 km wide and 91 m deep, stretched upwards about 20 times. The marked column is the real drill hole. The dashed line at 38 m is the depth of the shallowest brown sand; water above it is treated as high in arsenic.</figcaption>
+</figure>
+
+<h2>1. The clay beds do not line up</h2>
+<p id="p1"></p>
+<figure><svg id="cols" role="img" aria-label="Clay and sand in the five drill holes"></svg><figcaption>The five drill holes, from south-west to north-east. The dot marks the first brown sand at least 3 m thick, where a well would be placed.</figcaption></figure>
+
+<h2>2. Gaps let shallow water through</h2>
+<p id="p2"></p>
+<figure>
+  <div class="ctl"><label for="rate">Pumping</label><select id="rate"></select><select id="what" aria-label="What to show"><option value="arsenic">Arsenic above the limit</option><option value="water">Shallow water reaches the well</option></select></div>
+  <div class="key"><span><i class="ln" style="background:var(--est)"></i>Clay with gaps</span><span><i class="ln" style="background:var(--obs)"></i>Unbroken clay</span></div>
+  <svg id="risk" role="img" aria-label="Chance over time"></svg>
+  <figcaption id="riskcap"></figcaption>
+  <details><summary>These numbers as a table</summary><div class="scroll"><table id="risktab"></table></div></details>
+</figure>
+
+<h2>3. The sand does much of the protecting</h2>
+<p id="p3"></p>
+<p id="p3b"></p>
+
+<h2>4. Clay at the well still helps</h2>
+<p id="p4"></p>
+<figure><svg id="holes" role="img" aria-label="Risk at each drill hole"></svg><figcaption>Chance that arsenic passes the limit within 100 years. The clay thickness is measured in the drill hole between 38 m and the well screen.</figcaption></figure>
+
+<h2>5. What decides the answer</h2>
+<p id="p5"></p>
+<figure><svg id="drivers" role="img" aria-label="What changes the arrival time of arsenic most"></svg><figcaption id="drivecap"></figcaption></figure>
+
+<h2>What this means</h2>
+<ul>
+  <li><strong>In this model, most hand-pump wells in brown sand stay under the limit for decades.</strong> The water still has to be tested, because some do not.</li>
+  <li><strong>Heavy irrigation pumping from the brown sand is the bigger risk.</strong> An earlier Matlab study also advised against it, using different methods (von Brömssen et al., 2014).</li>
+  <li><strong>A clay layer in one drill hole is not proof of a seal.</strong> It helps, but it can end a short distance away.</li>
+  <li><strong>The most useful next measurement</strong> is how strongly this sand holds arsenic, followed by closely spaced drill holes to see how far the clay reaches.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+  <li><strong>This is a model, not a forecast for a real well.</strong> It rests on five drill holes. It cannot replace testing the water.</li>
+  <li><strong>Holes 2 to 12 km apart cannot show how far clay reaches over shorter distances.</strong> The simulations cover 0.1 to 5 km, so this stays uncertain.</li>
+  <li><strong>Clay can also cause arsenic.</strong> Carbon squeezed out of clay by pumping has raised arsenic in a similar aquifer elsewhere in Bangladesh (Mihajlov et al., 2020). That is not modelled, so the real risk could be higher.</li>
+  <li><strong>The sand’s hold on arsenic is assumed to last.</strong> It could weaken if the brown sand is chemically changed.</li>
+  <li><strong>Pumping is steady,</strong> with a well every 500 m. Seasons, and mixing along the flow, are left out.</li>
+  <li><strong>The arsenic zone is simplified</strong> to everything above 38 m, at a single level in each simulation.</li>
+</ul>
+
+<h2>Methods</h2>
+<p id="m1"></p>
+<p id="m2"></p>
+<p id="m3"></p>
+<div class="scroll"><table>
+<tr><th>Unknown</th><th>Range used</th><th>Source</th></tr>
+<tr><td>Flow through clay</td><td>10⁻⁹ to 10⁻⁷ m/s</td><td>Woodman et al., 2019</td></tr>
+<tr><td>Flow through sand, sideways</td><td>3×10⁻⁵ to 10⁻³ m/s</td><td>Pumping tests cited there</td></tr>
+<tr><td>Flow through sand, up-down</td><td>0.1 to 1 times sideways</td><td>Assumed</td></tr>
+<tr><td>Pore space</td><td>20 to 30%</td><td>20% in Michael and Voss, 2008</td></tr>
+<tr><td>Hold on arsenic (Kd)</td><td>1 to 10 L/kg</td><td>Field tests, Radloff et al., 2011</td></tr>
+<tr><td>Arsenic in shallow water</td><td>240 to 415 µg/L</td><td>Black-sand wells; national survey</td></tr>
+<tr><td>Natural downward pull</td><td>1 m per 100 m</td><td>von Brömssen et al., 2014</td></tr>
+<tr><td>Hand-pump use</td><td>14 mm a year</td><td>KTH degree project</td></tr>
+<tr><td>Irrigation use</td><td>143 mm a year</td><td>KTH degree project</td></tr>
+</table></div>
+<h3>Checks</h3>
+<ul id="checks"></ul>
+
+<h2>Data and credit</h2>
+<p>The drill logs were collected for the SASMIT project (Sustainable Arsenic Mitigation), run by KTH Royal Institute of Technology, the University of Dhaka and NGO Forum for Public Health, and funded by Sida. They are used with the permission of my thesis supervisor, Prof. Md. Moklesur Rahman, Jashore University of Science and Technology. Any mistakes are mine. This follows <a href="https://swapnil11801.github.io/borecheck/">BoreCheck</a>, which tested electrical soundings against the same drill holes.</p>
+<p>I used an AI assistant (Claude) to write much of the code and the first draft of this page.</p>
+<h3>References</h3>
+<ul class="refs">
+<li>BGS and DPHE (2001). Arsenic contamination of groundwater in Bangladesh. British Geological Survey Technical Report WC/00/19. National Hydrochemical Survey data.</li>
+<li>Best Practice Guide on the Control of Arsenic in Drinking Water, chapter 8. <a href="https://www.kth.se/polopoly_fs/1.845359.1600688560!/Chapter%208.pdf">KTH copy</a>. Arsenic by sand colour in Matlab.</li>
+<li>KTH Royal Institute of Technology, degree project on groundwater flow in Matlab, <a href="https://www.diva-portal.org/smash/get/diva2:1604843/FULLTEXT02.pdf">DiVA 1604843</a>. Reports the pumping rates, including those of von Brömssen et al. (2014).</li>
+<li>Michael, H. A., and Voss, C. I. (2008). Evaluation of the sustainability of deep groundwater as an arsenic-safe resource in the Bengal Basin. PNAS, 105, 8531–8536.</li>
+<li>Mihajlov, I., et al. (2020). Arsenic contamination of Bangladesh aquifers exacerbated by clay layers. Nature Communications, 11, 2244.</li>
+<li>Radloff, K. A., et al. (2011). Arsenic migration to deep groundwater in Bangladesh influenced by adsorption and water demand. Nature Geoscience.</li>
+<li>von Brömssen, M., et al. (2014). Hydrogeological investigation for assessment of the sustainability of low-arsenic aquifers as a safe drinking water source in regions with high-arsenic groundwater in Matlab, southeastern Bangladesh. Journal of Hydrology, 518, 373–392.</li>
+<li>Woodman, N. D., et al. (2019). A partially coupled hydro-mechanical analysis of the Bengal Aquifer System under hydrological loading. Hydrology and Earth System Sciences, 23, 2461.</li>
+</ul>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const D=/*DATA*/null;
+const $=(s)=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const CW=()=>Math.round(Math.max(290,Math.min(800,$("#slice").parentNode.clientWidth-30)));
+const el=(p,t,a={},txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;p.append(e);return e};
+const tip=$("#tip");
+function hover(e,text){e.addEventListener("pointermove",(v)=>{tip.textContent=text;tip.style.opacity=1;tip.style.left=Math.min(v.clientX+12,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=Math.max(8,v.clientY-40)+"px"});e.addEventListener("pointerleave",()=>tip.style.opacity=0)}
+const S=D.summary,E=D.examples,V=D.survey,DZ=1.524,NZ=60;
+const yi=(y)=>S.years.indexOf(y),ri=(r)=>S.rates.indexOf(r),risk=(k,r,y)=>S.risk[k][ri(r)][yi(y)];
+const pct=(v)=>v<.0005?"0%":v<.01?"under 1%":Math.round(v*100)+"%";
+const yr=(v)=>v==null?"over 10,000 years":v<1.5?"about 1 year":v<20?`about ${Math.round(v)} years`:v<100?`about ${Math.round(v/5)*5} years`:v<1000?`about ${Math.round(v/10)*10} years`:"over 1,000 years";
+const names={5:"Light use (5 mm a year)",14:"Hand pumps, as now (14 mm)",30:"Twice as much (30 mm)",60:"Four times as much (60 mm)",143:"Irrigation too (143 mm)"};
+const L=S.logs,H=L.holes;
+
+$("#finds").innerHTML=[
+ [Math.round(L.agree*100)+"%",`How often two drill holes show the same thing, sand or clay, at the same depth below 15 m. Pure chance gives ${Math.round(L.chance*100)}%.`],
+ [pct(risk("water",14,50)),`Chance that shallow water reaches a hand-pump well within 50 years, when clay can have gaps. With unbroken clay it is ${pct(risk("water_flat",14,50))}.`],
+ [pct(risk("arsenic",14,50)),`Chance that arsenic passes the Bangladesh limit in the same 50 years. It is much lower because the sand holds arsenic back.`],
+ [pct(risk("arsenic",143,100)),`Chance within 100 years if irrigation also pumps from this sand. With hand pumps alone it is ${pct(risk("arsenic",14,100))}.`]
+].map(([a,b])=>`<li><b>${a}</b><p>${b}</p></li>`).join("");
+$("#p1").textContent=`If the clay were one continuous sheet, it would appear at similar depths in every hole. Below 15 m it does not: the holes agree ${Math.round(L.agree*100)}% of the time and chance alone gives ${Math.round(L.chance*100)}% (p = ${L.p.toFixed(2)}). The holes are ${Math.round(L.distances[0])} to ${Math.round(L.distances[9])} km apart, so single clay beds probably do not reach that far. They could still reach several hundred metres.`;
+$("#p2").textContent=`Models often treat clay as unbroken layers. For hand pumps, that puts the chance of shallow water reaching the well within 50 years at ${pct(risk("water_flat",14,50))}. When the clay can have gaps, it is ${pct(risk("water",14,50))}. In the typical case, shallow water arrives about ${Math.round(S.flat_over_gaps[14][2])} times sooner than the unbroken layers suggest. Try different pumping below.`;
+$("#p3").textContent=`Shallow water arriving is not the same as arsenic arriving. Brown sand grips arsenic, so arsenic moves about ${Math.round(S.retardation[1])} times slower than the water (range ${Math.round(S.retardation[0])} to ${Math.round(S.retardation[2])}). That lowers the 50-year chance from ${pct(risk("water",14,50))} to ${pct(risk("arsenic",14,50))} for hand pumps.`;
+$("#p3b").textContent=`Real wells support this. In published tests from Matlab, none of 64 wells in red or off-white sand was above 50 µg/L. (White sand was less safe, with up to 151 µg/L.) Without the sand’s grip, my model would expect ${pct(risk("water",14,20))} of such wells to pass that limit after 20 years of hand pumping. With it, the model expects ${pct(risk("arsenic",14,20))}. In the national survey, all ${V.shallow_15km.n} wells shallower than 38 m within 15 km were above the limit.`;
+$("#p4").textContent=`The five sites are not equally safe. The more clay a hole has between 38 m and the well screen, the lower its risk. Hole 3, with ${H[2].clay.toFixed(0)} m of clay, is safest. Hole 5, with ${H[4].clay.toFixed(0)} m, is most exposed under hand pumping.`;
+$("#p5").textContent=`I checked which unknowns move the arrival time of arsenic most. Clay in the drill hole and the sand’s hold on arsenic matter most. The amount of clay in the wider area matters little.`;
+$("#m1").textContent=`Undergrounds. Each log was read in 1.5 m steps. A statistical model learned how clay and sand alternate with depth and how alike neighbouring columns are. It then filled a 4 km square around each drill hole, always matching the drilled column (${S.n.toLocaleString()} simulations, 62.5 m columns).`;
+$("#m2").textContent=`Flow. Steady groundwater flow was solved from 38 to 91 m depth, with a well every 500 m in the sand. Paths were traced back from the drilled well to 38 m. A well passes the limit when shallow water makes up ${Math.round(S.share_needed[0]*100)} to ${Math.round(S.share_needed[2]*100)}% of what it pumps, starting from 9 µg/L.`;
+$("#m3").textContent=`Reality test. The measured downward pull must not drive more water through the ground than all the pumping in Matlab, ${S.budget} mm a year. That removed ${(S.n-S.n_kept).toLocaleString()} simulations with too many gaps and left ${S.n_kept.toLocaleString()}. Each drill hole counts equally.`;
+const st=S.stricter["50"].risk;
+$("#checks").innerHTML=[
+ "The flow model matches exact answers for travel time through layers and for the drop in water level. Water in equals water out.",
+ "A grid twice as fine changed typical arrival times by 3 to 5% in ten test cases. Single cases differed by up to about three times.",
+ `With a stricter water budget of 50 mm a year, the 100-year chance is ${pct(st.arsenic[1][yi(100)])} for hand pumps and ${pct(st.arsenic[4][yi(100)])} with irrigation, so the pattern stays.`,
+ `If clean water can also rise from below 91 m, the 100-year chance with irrigation falls from ${pct(risk("arsenic",143,100))} to ${pct(risk("arsenic_open",143,100))}.`,
+ `Without the reality test, the 100-year chance would be ${pct(risk("arsenic_unfiltered",14,100))} for hand pumps, so that test matters.`
+].map((t)=>`<li>${t}</li>`).join("");
+
+const cur={hole:1,n:0};
+$("#hole").innerHTML=[1,2,3,4,5].map((h)=>`<option value="${h}">${h}: ${D.villages[h]}</option>`).join("");
+function slice(){const s=$("#slice"),W=CW(),H0=W<560?270:330,m={l:34,r:4,t:8,b:34},c=E[cur.hole].cases[cur.n],k=E[cur.hole].screen,nx=c.rows[0].length,w=(W-m.l-m.r)/nx,h=(H0-m.t-m.b)/NZ;
+ s.setAttribute("viewBox",`0 0 ${W} ${H0}`);s.replaceChildren();el(s,"rect",{x:m.l,y:m.t,width:w*nx,height:h*NZ,fill:"var(--sand)"});
+ let d="";c.rows.forEach((r,z)=>{for(let i=0;i<nx;){if(r[i]==="1"){let j=i;while(j<nx&&r[j]==="1")j++;d+=`M${(m.l+i*w).toFixed(1)} ${(m.t+z*h).toFixed(1)}h${((j-i)*w).toFixed(1)}v${(h+.4).toFixed(2)}h${(-(j-i)*w).toFixed(1)}z`;i=j}else i++}});
+ el(s,"path",{d,fill:"var(--clay)"});const x=m.l+28*w,y=(v)=>m.t+v/DZ*h;
+ el(s,"rect",{x:x-1,y:m.t,width:w+2,height:h*NZ,fill:"none",stroke:"var(--ink)","stroke-width":1.6});
+ el(s,"line",{x1:m.l,x2:m.l+w*nx,y1:y(38.1),y2:y(38.1),stroke:"var(--ink)","stroke-width":1.4,"stroke-dasharray":"5 4"});
+ el(s,"circle",{cx:x+w/2,cy:m.t+(k+1)*h,r:6,fill:"var(--est)",stroke:"var(--surface)","stroke-width":2});
+ for(const v of [0,20,40,60,80])el(s,"text",{x:m.l-6,y:y(v)+4,"text-anchor":"end"},v);el(s,"text",{x:m.l,y:H0-6},"Depth in metres");
+ const kx=w/62.5*1000;el(s,"line",{x1:W-m.r-kx,x2:W-m.r,y1:H0-22,y2:H0-22,stroke:"var(--ink2)","stroke-width":2});el(s,"text",{x:W-m.r,y:H0-6,"text-anchor":"end"},"1 km");
+ $("#sliceout").innerHTML=`<span>Shallow water reaches this well in <b>${yr(c.years[0])}</b> with hand pumps</span>`;}
+$("#hole").onchange=(e)=>{cur.hole=+e.target.value;cur.n=0;slice()};$("#another").onclick=()=>{cur.n=(cur.n+1)%E[cur.hole].cases.length;slice()};
+
+function cols(){const s=$("#cols"),W=CW(),H0=330,m={l:34,r:4,t:24,b:8},o=[5,4,1,2,3],g=(W-m.l-m.r)/5,h=(H0-m.t-m.b)/NZ;s.setAttribute("viewBox",`0 0 ${W} ${H0}`);s.replaceChildren();
+ for(const v of [0,20,40,60,80]){const y=m.t+v/DZ*h;el(s,"line",{x1:m.l,x2:W-m.r,y1:y,y2:y,class:"grid"});el(s,"text",{x:m.l-6,y:y+4,"text-anchor":"end"},v)}
+ o.forEach((n,i)=>{const w=Math.min(74,g*.62),x=m.l+g*(i+.5)-w/2,r=E[n].cases[0].rows;el(s,"text",{x:x+w/2,y:15,"text-anchor":"middle",class:"t"},"Hole "+n);el(s,"rect",{x,y:m.t,width:w,height:h*NZ,fill:"var(--sand)"});
+  for(let z=0;z<NZ;){if(r[z][28]==="1"){let j=z;while(j<NZ&&r[j][28]==="1")j++;const e=el(s,"rect",{x,y:m.t+z*h,width:w,height:(j-z)*h,fill:"var(--clay)"});hover(e,`Hole ${n}: clay or silt, ${(z*DZ).toFixed(0)} to ${(j*DZ).toFixed(0)} m`);z=j}else z++}
+  el(s,"circle",{cx:x+w/2,cy:m.t+(E[n].screen+1)*h,r:6,fill:"var(--est)",stroke:"var(--surface)","stroke-width":2})})}
+
+$("#rate").innerHTML=S.rates.map((r)=>`<option value="${r}"${r===14?" selected":""}>${names[r]}</option>`).join("");
+function riskc(){const r=+$("#rate").value,k=$("#what").value,a=S.risk[k][ri(r)],b=S.risk[k+"_flat"][ri(r)],s=$("#risk"),W=CW(),H0=280,m={l:42,r:14,t:26,b:40};s.setAttribute("viewBox",`0 0 ${W} ${H0}`);s.replaceChildren();
+ const x=(v)=>m.l+Math.log(v/10)/Math.log(100)*(W-m.l-m.r),y=(v)=>H0-m.b-v*(H0-m.t-m.b);
+ for(const v of [0,.25,.5,.75,1]){el(s,"line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),class:"grid"});el(s,"text",{x:m.l-7,y:y(v)+4,"text-anchor":"end"},v*100+"%")}
+ for(const v of [10,20,50,100,200,500,1000])el(s,"text",{x:x(v),y:H0-m.b+18,"text-anchor":"middle"},v);el(s,"text",{x:(m.l+W-m.r)/2,y:H0-4,"text-anchor":"middle"},"Years of pumping");el(s,"text",{x:0,y:13},"Chance");
+ for(const [d,c,n] of [[b,"var(--obs)","Unbroken clay"],[a,"var(--est)","Clay with gaps"]]){el(s,"path",{d:"M"+S.years.map((v,i)=>x(v).toFixed(1)+" "+y(d[i]).toFixed(1)).join("L"),fill:"none",stroke:c,"stroke-width":2.4,"stroke-linejoin":"round"});S.years.forEach((v,i)=>{el(s,"circle",{cx:x(v),cy:y(d[i]),r:4,fill:c,stroke:"var(--surface)","stroke-width":1.5});hover(el(s,"circle",{cx:x(v),cy:y(d[i]),r:13,fill:"transparent"}),`${n}, ${v} years: ${pct(d[i])}`)})}
+ const w=k==="water";$("#riskcap").textContent=`After 50 years: ${pct(a[yi(50)])} with gaps, ${pct(b[yi(50)])} with unbroken clay. After 100 years: ${pct(a[yi(100)])} and ${pct(b[yi(100)])}. `+(w?"This counts wells drawing enough shallow water to pass the limit if the sand held no arsenic back.":"The limit is 50 µg/L, the Bangladesh standard.");
+ $("#risktab").innerHTML="<tr><th>Years</th><th>Clay with gaps</th><th>Unbroken clay</th></tr>"+S.years.map((v,i)=>`<tr><td>${v}</td><td>${pct(a[i])}</td><td>${pct(b[i])}</td></tr>`).join("")}
+$("#rate").onchange=$("#what").onchange=riskc;
+
+function holes(){const s=$("#holes"),W=CW(),nar=W<560,o=[3,1,4,2,5],rh=nar?62:46,m={l:nar?0:210,r:44,t:nar?0:4,b:34},H0=m.t+m.b+rh*5,mx=.6,x=(v)=>m.l+v/mx*(W-m.l-m.r);s.setAttribute("viewBox",`0 0 ${W} ${H0+22}`);s.replaceChildren();
+ for(const v of [0,.2,.4,.6]){el(s,"line",{x1:x(v),x2:x(v),y1:m.t,y2:H0-m.b,class:"grid"});el(s,"text",{x:x(v),y:H0-m.b+17,"text-anchor":v||!nar?"middle":"start"},v*100+"%")}
+ o.forEach((n,i)=>{const t=m.t+rh*i,b=nar?t+22:t+6,q=S.risk_by_hole[n].arsenic;el(s,"text",{x:nar?0:m.l-12,y:nar?t+15:t+rh/2+4,"text-anchor":nar?"start":"end",class:"t",style:"paint-order:stroke;stroke:var(--surface);stroke-width:5px"},`Hole ${n}: ${H[n-1].clay.toFixed(0)} m of clay`);
+  [[1,"var(--est)","Hand pumps"],[4,"var(--obs)","Irrigation too"]].forEach(([j,c,l],e)=>{const v=q[j][yi(100)],bh=nar?15:16;hover(el(s,"rect",{x:x(0),y:b+e*(bh+2),width:Math.max(2,x(v)-x(0)),height:bh,rx:3,fill:c}),`${l}: ${pct(v)}`);el(s,"text",{x:Math.max(2,x(v))+6,y:b+e*(bh+2)+12,style:"paint-order:stroke;stroke:var(--surface);stroke-width:4px"},pct(v))})});
+ [["var(--est)","Hand pumps, as now"],["var(--obs)","Irrigation too"]].forEach(([c,t],i)=>{const X=(nar?0:m.l)+i*165;el(s,"rect",{x:X,y:H0+6,width:12,height:12,rx:2,fill:c});el(s,"text",{x:X+18,y:H0+16},t)})}
+
+function drivers(){const s=$("#drivers"),W=CW(),nar=W<560,q=S.drivers.arsenic_14,a=Object.entries(q.effect).filter(([n])=>!/Arsenic in|shared/.test(n)).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])),rh=nar?46:34,m={l:nar?0:330,r:10,t:22,b:6},H0=m.t+m.b+rh*a.length,x=(v)=>{const w=W-m.l-m.r;return m.l+w*(v+.25)/.8};
+ s.setAttribute("viewBox",`0 0 ${W} ${H0}`);s.replaceChildren();el(s,"text",{x:x(0)-8,y:12,"text-anchor":"end"},"← Sooner");el(s,"text",{x:x(0)+8,y:12},"Later →");el(s,"line",{x1:x(0),x2:x(0),y1:m.t-4,y2:H0,stroke:"var(--ink2)"});
+ a.forEach(([n,v],i)=>{const t=m.t+rh*i,y=nar?t+22:t+8;hover(el(s,"rect",{x:Math.min(x(0),x(v)),y,width:Math.max(2,Math.abs(x(v)-x(0))),height:18,rx:3,fill:v>0?"var(--est)":"var(--obs)"}),`${n}: ${v.toFixed(2)}`);el(s,"text",{x:nar?0:m.l-14,y:nar?t+15:y+13,"text-anchor":nar?"start":"end",style:"paint-order:stroke;stroke:var(--surface);stroke-width:5px"},n)});
+ $("#drivecap").textContent=`How much higher values of each unknown delay or speed up arsenic, with hand pumps. Longer bars matter more. Together they explain about ${Math.round(q.r2*100)}% of the differences; the rest comes from where the gaps happen to be.`}
+const all=()=>{slice();cols();riskc();holes();drivers()};all();let last=CW();addEventListener("resize",()=>{if(CW()!==last){last=CW();all()}});
+</script>
+</body>
+</html>
